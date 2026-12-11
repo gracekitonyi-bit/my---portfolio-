@@ -133,7 +133,7 @@
       font-size: 1.08rem;
     }
 
-    .section-links a {
+    .section-links a, .project-links a {
       font-weight: 650;
     }
 
@@ -152,9 +152,9 @@
     }
 
     .project {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      display: grid;
+      align-content: start;
+      gap: 18px;
       padding: clamp(18px, 3vw, 28px);
       background: var(--white);
       border: 1px solid var(--line);
@@ -184,13 +184,39 @@
 
     .project-links {
       display: grid;
+      justify-items: start;
       gap: 6px;
-      margin-top: auto;
-      font-weight: 650;
     }
 
     .project p:last-child {
       margin-bottom: 0;
+    }
+
+    .project-visual {
+      margin: 0;
+      align-self: start;
+    }
+
+    .project-visual a {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .project-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      border-radius: 9px;
+      object-fit: contain;
+    }
+
+    .project-visual figcaption {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
 
     footer {
@@ -202,6 +228,23 @@
       margin-bottom: 8px;
       color: var(--ink);
       font-weight: 700;
+    }
+
+    @media (min-width: 760px) {
+      .featured.has-visual {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .featured .project-visual {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .featured .project-copy {
+        grid-column: 1;
+        grid-row: 1;
+      }
     }
 
     @media (max-width: 650px) {
@@ -245,82 +288,90 @@
       <h2 id="research-title">Research and analysis</h2>
       <div class="project-grid">
         <article class="project featured" id="cholera">
-          <p class="category">MSc research · Forecasting · Explainable machine learning</p>
-          <h3>Cholera early warning in Kenya</h3>
-          <p>
-            Could county surveillance and climate records offer a warning three
-            weeks before a cholera outbreak? I explored that question using
-            data from Kenya’s 47 counties. I compared Random Forest and XGBoost
-            with an ARIMA baseline and examined which indicators contributed to
-            the predictions. Incomplete surveillance limited what the models
-            could learn, and the analysis did not model movement between counties.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/gracekitonyi-bit/cholera-early-warning-kenya">
-              Explore the cholera project on GitHub
-            </a>
+          <div class="project-copy">
+            <p class="category">MSc research · Forecasting · Explainable machine learning</p>
+            <h3>Cholera early warning in Kenya</h3>
+            <p>
+              Could county surveillance and climate records offer a warning three
+              weeks before a cholera outbreak? I explored that question with data
+              from Kenya’s 47 counties. I compared Random Forest and XGBoost with
+              an ARIMA baseline and examined which indicators contributed to the
+              predictions. Incomplete surveillance limited what the models could
+              learn, and the analysis did not model movement between counties.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/gracekitonyi-bit/cholera-early-warning-kenya">
+                Explore the cholera project on GitHub
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="measles">
-          <p class="category">Disease surveillance · R</p>
-          <h3>Measles surveillance in Africa</h3>
-          <p>
-            I explored monthly measles records from 46 African countries from
-            2012 to September 2025, examining reporting gaps, time trends,
-            and Madagascar’s contribution to the 2019 peak.
-          </p>
-          <div class="project-links">
-            <a href="https://rpubs.com/Grace_k/measles-surveillance-africa-2012-2025">
-              Read the measles surveillance report
-            </a>
+          <div class="project-copy">
+            <p class="category">Disease surveillance · R</p>
+            <h3>Measles surveillance in Africa</h3>
+            <p>
+              I explored monthly measles records from 46 African countries from
+              2012 to September 2025, examining reporting gaps, time trends,
+              and Madagascar’s contribution to the 2019 peak.
+            </p>
+            <div class="project-links">
+              <a href="https://rpubs.com/Grace_k/measles-surveillance-africa-2012-2025">
+                Read the measles surveillance report
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="kenya-health-intelligence">
-          <p class="category">Public health analytics · In development</p>
-          <h3>Kenya Health Intelligence</h3>
-          <p>
-            A project exploring how county-level health and vulnerability data
-            could support the prioritisation of public health resources in Kenya.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/gracekitonyi-bit/kenya-health-intelligence">
-              View the project repository
-            </a>
+          <div class="project-copy">
+            <p class="category">Public health analytics · In development</p>
+            <h3>Kenya Health Intelligence</h3>
+            <p>
+              A project exploring how county-level health and vulnerability data
+              could support the prioritisation of public health resources in Kenya.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/gracekitonyi-bit/kenya-health-intelligence">
+                View the project repository
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="survival">
-          <p class="category">Survival analysis · R</p>
-          <h3>Time to tumour onset in the rats dataset</h3>
-          <p>
-            Two analyses of the same dataset cover Kaplan–Meier estimation,
-            Cox regression, parametric modelling, and a frailty model for
-            clustering by litter.
-          </p>
-          <div class="project-links">
-            <a href="https://rpubs.com/Grace_k/rats-survival-analysis">
-              Read the parametric analysis
-            </a>
-            <a href="https://rpubs.com/Grace_k/1414829">
-              Read the nonparametric and semiparametric analysis
-            </a>
+          <div class="project-copy">
+            <p class="category">Survival analysis · R</p>
+            <h3>Time to tumour onset in the rats dataset</h3>
+            <p>
+              Two analyses cover Kaplan–Meier estimation, Cox regression,
+              parametric modelling, and a frailty model for clustering by litter.
+            </p>
+            <div class="project-links">
+              <a href="https://rpubs.com/Grace_k/rats-survival-analysis">
+                Read the parametric analysis
+              </a>
+              <a href="https://rpubs.com/Grace_k/1414829">
+                Read the nonparametric and semiparametric analysis
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="lung-cancer">
-          <p class="category">Survival analysis · R</p>
-          <h3>Cox and Royston–Parmar models for lung cancer survival</h3>
-          <p>
-            A comparison of a Cox proportional hazards model and a flexible
-            parametric Royston–Parmar model, showing how each represents the
-            cumulative baseline hazard.
-          </p>
-          <div class="project-links">
-            <a href="https://rpubs.com/Grace_k/1416838">
-              Read the survival model comparison
-            </a>
+          <div class="project-copy">
+            <p class="category">Survival analysis · R</p>
+            <h3>Cox and Royston–Parmar models for lung cancer survival</h3>
+            <p>
+              A comparison of how a Cox proportional hazards model and a flexible
+              parametric Royston–Parmar model represent cumulative baseline hazard.
+            </p>
+            <div class="project-links">
+              <a href="https://rpubs.com/Grace_k/1416838">
+                Read the survival model comparison
+              </a>
+            </div>
           </div>
         </article>
       </div>
@@ -330,50 +381,60 @@
       <h2 id="tools-title">Interactive tools</h2>
       <div class="project-grid">
         <article class="project" id="diabetes">
-          <p class="category">Applied mathematics · Python · Streamlit</p>
-          <h3>Diabetes progression simulator</h3>
-          <p>
-            An app based on my undergraduate modelling work. Visitors can change
-            model inputs and see how they affect simulated diabetes progression.
-          </p>
-          <div class="project-links">
-            <a href="https://interactive-diabetes-simulator-enhzsjwfdgkzknx8cj8bml.streamlit.app/">
-              Open the diabetes simulator
-            </a>
+          <div class="project-copy">
+            <p class="category">Applied mathematics · Python · Streamlit</p>
+            <h3>Diabetes progression simulator</h3>
+            <p>
+              An app based on my undergraduate modelling work. Visitors can change
+              model inputs and see how they affect simulated diabetes progression.
+            </p>
+            <div class="project-links">
+              <a href="https://interactive-diabetes-simulator-enhzsjwfdgkzknx8cj8bml.streamlit.app/">
+                Open the diabetes simulator
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="cyber-risk">
-          <p class="category">Risk analysis · Monte Carlo simulation</p>
-          <h3>Cyber risk quantification dashboard</h3>
-          <p>
-            A dashboard for exploring possible annual losses and comparing the
-            costs and benefits of security controls.
-          </p>
-          <div class="project-links">
-            <a href="https://cyber-risk-quant-dashboard-inkqfw8fenncu5cfz75xup.streamlit.app/">
-              Open the cyber risk dashboard
-            </a>
+          <div class="project-copy">
+            <p class="category">Risk analysis · Monte Carlo simulation</p>
+            <h3>Cyber risk quantification dashboard</h3>
+            <p>
+              A dashboard for exploring possible annual losses and comparing the
+              costs and benefits of security controls.
+            </p>
+            <div class="project-links">
+              <a href="https://cyber-risk-quant-dashboard-inkqfw8fenncu5cfz75xup.streamlit.app/">
+                Open the cyber risk dashboard
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="cipher-game">
-          <p class="category">Cryptography education</p>
-          <h3>Cipher Game</h3>
-          <p>A browser game for exploring basic cipher and encryption concepts.</p>
-          <div class="project-links">
-            <a href="https://gracekitonyi-bit.github.io/cipher-game/">Play the Cipher Game</a>
+          <div class="project-copy">
+            <p class="category">Cryptography education</p>
+            <h3>Cipher Game</h3>
+            <p>A browser game for exploring basic cipher and encryption concepts.</p>
+            <div class="project-links">
+              <a href="https://gracekitonyi-bit.github.io/cipher-game/">
+                Play the Cipher Game
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="password-checker">
-          <p class="category">Security education</p>
-          <h3>Password Strength Checker</h3>
-          <p>A browser tool for exploring how different criteria affect password strength.</p>
-          <div class="project-links">
-            <a href="https://gracekitonyi-bit.github.io/password-strength-checker/">
-              Open the Password Strength Checker
-            </a>
+          <div class="project-copy">
+            <p class="category">Security education</p>
+            <h3>Password Strength Checker</h3>
+            <p>A browser tool for exploring how different criteria affect password strength.</p>
+            <div class="project-links">
+              <a href="https://gracekitonyi-bit.github.io/password-strength-checker/">
+                Open the Password Strength Checker
+              </a>
+            </div>
           </div>
         </article>
       </div>
@@ -383,63 +444,75 @@
       <h2 id="technical-title">Technical projects and notebooks</h2>
       <div class="project-grid">
         <article class="project" id="future-interns">
-          <p class="category">Cybersecurity internship</p>
-          <h3>Future Interns cybersecurity projects</h3>
-          <p>
-            Internship work covering security assessment, phishing detection,
-            and API security evaluation.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/gracekitonyi-bit/FUTURE_CS_01">
-              Browse the internship repository
-            </a>
+          <div class="project-copy">
+            <p class="category">Cybersecurity internship</p>
+            <h3>Future Interns cybersecurity projects</h3>
+            <p>
+              Internship work covering security assessment, phishing detection,
+              and API security evaluation.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/gracekitonyi-bit/FUTURE_CS_01">
+                Browse the internship repository
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="web-scanner">
-          <p class="category">Web security</p>
-          <h3>Automated Web Vulnerability Scanner</h3>
-          <p>A project exploring how to automate checks for common web security issues.</p>
-          <div class="project-links">
-            <a href="https://github.com/gracekitonyi-bit/vulnerability-Scanner-and-Pentester">
-              View the scanner repository
-            </a>
+          <div class="project-copy">
+            <p class="category">Web security</p>
+            <h3>Automated Web Vulnerability Scanner</h3>
+            <p>A project exploring how to automate checks for common web security issues.</p>
+            <div class="project-links">
+              <a href="https://github.com/gracekitonyi-bit/vulnerability-Scanner-and-Pentester">
+                View the scanner repository
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="digital-shelf">
-          <p class="category">Python · Data analysis and visualisation</p>
-          <h3>Digital Shelf</h3>
-          <p>A collection of Python notebooks for data analysis, visualisation, and machine learning.</p>
-          <div class="project-links">
-            <a href="https://github.com/gracekitonyi-bit/Digital-Shelf">
-              Browse the Python notebooks
-            </a>
+          <div class="project-copy">
+            <p class="category">Python · Data analysis and visualisation</p>
+            <h3>Digital Shelf</h3>
+            <p>A collection of Python notebooks for data analysis, visualisation, and machine learning.</p>
+            <div class="project-links">
+              <a href="https://github.com/gracekitonyi-bit/Digital-Shelf">
+                Browse the Python notebooks
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="r-programming">
-          <p class="category">R programming</p>
-          <h3>R programming projects</h3>
-          <p>Exercises, reports, and applied statistical analyses in R.</p>
-          <div class="project-links">
-            <a href="https://github.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports">
-              Browse the daily reports repository
-            </a>
-            <a href="https://rpubs.com/Grace_k">Browse my RPubs analyses</a>
+          <div class="project-copy">
+            <p class="category">R programming</p>
+            <h3>R programming projects</h3>
+            <p>Exercises, reports, and applied statistical analyses in R.</p>
+            <div class="project-links">
+              <a href="https://github.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports">
+                Browse the daily reports repository
+              </a>
+              <a href="https://rpubs.com/Grace_k">Browse my RPubs analyses</a>
+            </div>
           </div>
         </article>
 
         <article class="project" id="scientific-writing">
-          <p class="category">Scientific communication</p>
-          <h3>LaTeX and scientific writing</h3>
-          <p>Scientific reports, mathematical typesetting, and technical documentation.</p>
+          <div class="project-copy">
+            <p class="category">Scientific communication</p>
+            <h3>LaTeX and scientific writing</h3>
+            <p>Scientific reports, mathematical typesetting, and technical documentation.</p>
+          </div>
         </article>
 
         <article class="project" id="linux">
-          <p class="category">Systems and scripting</p>
-          <h3>Linux and system programming</h3>
-          <p>Command-line tools, shell scripting, and system-level work in Linux.</p>
+          <div class="project-copy">
+            <p class="category">Systems and scripting</p>
+            <h3>Linux and system programming</h3>
+            <p>Command-line tools, shell scripting, and system-level work in Linux.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -456,5 +529,52 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const captions = {
+      "cholera": "Figure from the Kenya cholera early-warning research",
+      "measles": "Chart from the measles surveillance analysis",
+      "kenya-health-intelligence": "Preview from Kenya Health Intelligence",
+      "survival": "Figure from the rats survival analysis",
+      "lung-cancer": "Figure from the lung cancer survival model comparison",
+      "diabetes": "Screenshot of the diabetes progression simulator",
+      "cyber-risk": "Screenshot of the cyber risk dashboard",
+      "cipher-game": "Screenshot of Cipher Game",
+      "password-checker": "Screenshot of the password checker using a sample input",
+      "future-interns": "Sample from the Future Interns project work",
+      "web-scanner": "Screenshot of the scanner’s project output",
+      "digital-shelf": "Output from a Digital Shelf Python notebook",
+      "r-programming": "Output from an R programming project",
+      "scientific-writing": "Sample page from a scientific document",
+      "linux": "Output from a Linux or system programming project"
+    };
+
+    for (const card of document.querySelectorAll(".project[id]")) {
+      const image = new Image();
+      const captionText = captions[card.id];
+      const imagePath = `project-images/${card.id}.png`;
+
+      image.alt = captionText;
+      image.decoding = "async";
+
+      image.addEventListener("load", () => {
+        const figure = document.createElement("figure");
+        const link = document.createElement("a");
+        const caption = document.createElement("figcaption");
+
+        figure.className = "project-visual";
+        link.href = imagePath;
+        link.setAttribute("aria-label", `Open full-size image: ${captionText}`);
+        caption.textContent = captionText;
+
+        link.append(image);
+        figure.append(link, caption);
+        card.prepend(figure);
+        card.classList.add("has-visual");
+      });
+
+      image.src = imagePath;
+    }
+  </script>
 </body>
 </html>
