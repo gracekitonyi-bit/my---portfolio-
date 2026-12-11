@@ -3,181 +3,424 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grace Nzambali Kitonyi | Portfolio</title>
+  <meta name="description" content="Grace Nzambali Kitonyi, applied mathematician and health data scientist based in Nairobi, Kenya. Explore her research, interactive tools, and community work.">
+  <title>Grace Nzambali Kitonyi | Research, Data &amp; Technology</title>
   <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7f1;
+      --white: #fffdf9;
+      --ink: #272038;
+      --muted: #5b5365;
+      --plum: #312047;
+      --accent: #653c77;
+      --line: #e2d9e6;
+      --lavender: #eee5f2;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #6a11cb, #2575fc);
-      background-size: 400% 400%;
-      animation: gradient-background 12s ease infinite;
-      color: #fff;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 'Segoe UI', system-ui, sans-serif;
     }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 12px clamp(20px, 5vw, 50px);
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 0 0 15px 15px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.22em;
     }
 
-    .nav-links {
+    a:focus-visible {
+      outline: 3px solid #936500;
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 1.22rem;
+      line-height: 1.3;
+    }
+
+    .wrap {
+      width: min(calc(100% - 40px), 1120px);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navigation, .nav-links, .actions, .footer-links {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px 24px;
+      align-items: center;
+      gap: 12px 22px;
     }
 
-    nav a {
-      color: #fff;
+    .navigation {
+      justify-content: space-between;
+      padding-block: 15px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
       text-decoration: none;
-      font-weight: bold;
     }
 
-    nav a:hover,
-    nav a[aria-current="page"] {
-      color: #ffdd59;
-    }
-
-    .nav-photo,
-    .hero-photo {
-      flex-shrink: 0;
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
       border-radius: 50%;
       object-fit: cover;
       object-position: center 30%;
     }
 
-    .nav-photo {
-      width: 50px;
-      height: 50px;
-      border: 2px solid #fff;
-    }
-
-    .hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 40px;
-      width: min(100%, 1200px);
-      min-height: calc(100vh - 74px);
-      margin: 0 auto;
-      padding: 60px clamp(20px, 5vw, 50px);
-    }
-
-    .hero-text {
-      max-width: 620px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(36px, 6vw, 56px);
-      line-height: 1.1;
-      color: #ffd700;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    h2 {
-      margin: 16px 0 0;
-      font-size: clamp(20px, 3vw, 26px);
-      color: #ffdd59;
-    }
-
-    .hero-text p {
-      max-width: 55ch;
-      margin: 18px 0 0;
-      font-size: 18px;
-      line-height: 1.6;
-    }
-
-    .hero-photo {
-      display: block;
-      width: clamp(180px, 28vw, 280px);
-      aspect-ratio: 1;
-      border: 5px solid #fff;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 12px 25px;
-      border-radius: 8px;
-      background: #ffdd59;
-      color: #2c3e50;
-      font-weight: bold;
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
       text-decoration: none;
     }
 
-    .btn:hover {
-      background: #ffd700;
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
-    a:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 5px;
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      align-items: center;
+      gap: clamp(28px, 6vw, 85px);
+      padding-block: clamp(45px, 8vw, 100px);
     }
 
-    @keyframes gradient-background {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
+    .location, .category {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    @media (max-width: 700px) {
-      .hero {
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
+    .role {
+      margin-bottom: 14px;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 650;
+    }
+
+    .intro {
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4 / 5;
+      justify-self: end;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--white);
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .actions {
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .button:hover {
+      text-decoration: underline;
+    }
+
+    .section {
+      padding-block: clamp(42px, 7vw, 75px);
+      border-top: 1px solid var(--line);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(19px, 3vw, 30px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .project.featured {
+      background: var(--lavender);
+    }
+
+    .project p:not(.category), .experience p {
+      color: var(--muted);
+    }
+
+    .project a {
+      margin-top: auto;
+      font-weight: 650;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .experience {
+      padding-top: 17px;
+      border-top: 2px solid var(--line);
+    }
+
+    .experience p {
+      margin-bottom: 0;
+    }
+
+    .speaking {
+      background: var(--plum);
+      color: #fff;
+    }
+
+    .speaking p {
+      max-width: 67ch;
+      color: #f0e6f3;
+    }
+
+    .speaking a {
+      color: #f5dcae;
+      font-weight: 650;
+    }
+
+    footer {
+      padding-block: 32px;
+      background: var(--white);
+    }
+
+    footer p {
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .hero, .project-grid, .experience-grid {
+        grid-template-columns: 1fr;
       }
 
-      .hero-text p {
-        margin-inline: auto;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      body {
-        animation: none;
+      .portrait {
+        justify-self: start;
+        max-width: 285px;
       }
     }
   </style>
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <img class="nav-photo" src="Grace_passport_photo.png" alt="">
-    <div class="nav-links">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resources.html">Resources</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </nav>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-current="page">
+        <img src="Grace_passport_photo.png" alt="" width="40" height="40">
+        Grace Kitonyi
+      </a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-  <main class="hero">
-    <div class="hero-text">
-      <h1>Grace Nzambali Kitonyi</h1>
-      <h2>Mathematical Epidemiology &amp; Health Data Science</h2>
-      <p>
-        I use mathematics and data science to study how diseases spread.
-        My MSc research at AIMS Rwanda explored how explainable machine
-        learning could give Kenyan counties earlier warning of cholera outbreaks.
-      </p>
-      <a class="btn" href="projects.html">See My Work</a>
-    </div>
+  <main>
+    <section class="wrap hero" aria-labelledby="name">
+      <div>
+        <p class="location">Nairobi, Kenya</p>
+        <h1 id="name">Grace Nzambali Kitonyi</h1>
+        <p class="role">Applied mathematician and health data scientist</p>
+        <p class="intro">
+          I use mathematics and data to study how diseases spread and how public
+          health teams can prepare for outbreaks. My work spans disease
+          surveillance, interactive tools, teaching, and community digital skills.
+        </p>
+        <p class="intro">
+          I studied mathematics at the University of Nairobi and specialised
+          in mathematical epidemiology at AIMS Rwanda as a Mastercard
+          Foundation Scholar.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#selected-work">Explore my work</a>
+          <a class="button" href="about.html">About me</a>
+        </div>
+      </div>
+      <img class="portrait" src="Grace_passport_photo.png"
+           alt="Portrait of Grace Nzambali Kitonyi">
+    </section>
 
-    <img
-      class="hero-photo"
-      src="Grace_passport_photo.png"
-      alt="Portrait of Grace Nzambali Kitonyi"
-    >
+    <section class="wrap section" id="selected-work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <div class="project-grid">
+        <article class="project featured">
+          <p class="category">Mathematical epidemiology</p>
+          <h3>Cholera early warning in Kenya</h3>
+          <p>
+            My MSc research explored whether surveillance, climate, environmental,
+            and water and sanitation data could provide earlier warning of cholera
+            outbreaks across Kenya’s 47 counties. I compared machine learning
+            models with an ARIMA baseline and used model explanations to examine
+            what drove predictions.
+          </p>
+          <a href="https://github.com/gracekitonyi-bit/cholera-early-warning-kenya">
+            Explore the cholera project on GitHub
+          </a>
+        </article>
+
+        <article class="project">
+          <p class="category">Surveillance data analysis</p>
+          <h3>Measles surveillance in Africa</h3>
+          <p>
+            An R analysis of monthly measles records from 46 African countries,
+            covering trends, reporting gaps, and how Madagascar influenced
+            the 2019 peak.
+          </p>
+          <a href="https://rpubs.com/Grace_k">Find the measles report on RPubs</a>
+        </article>
+
+        <article class="project">
+          <p class="category">Applied mathematics</p>
+          <h3>Interactive diabetes simulator</h3>
+          <p>
+            A Python and Streamlit app that makes an undergraduate mathematical
+            model of diabetes progression interactive.
+          </p>
+          <a href="https://interactive-diabetes-simulator-enhzsjwfdgkzknx8cj8bml.streamlit.app/">
+            Open the diabetes simulator
+          </a>
+        </article>
+
+        <article class="project">
+          <p class="category">Cybersecurity and risk analysis</p>
+          <h3>Cyber risk quantification dashboard</h3>
+          <p>
+            An interactive dashboard that uses Monte Carlo simulation to
+            explore potential annual losses and compare the costs and benefits
+            of security controls.
+          </p>
+          <a href="https://cyber-risk-quant-dashboard-inkqfw8fenncu5cfz75xup.streamlit.app/">
+            Open the cyber risk dashboard
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience beyond modelling</h2>
+      <div class="experience-grid">
+        <article class="experience">
+          <h3>Research and field data</h3>
+          <p>
+            I’ve supported research at AICAD, worked on data analysis at Diakonia,
+            and supervised a team of ten enumerators for Kenya’s Ministry of
+            Labour and Social Protection.
+          </p>
+        </article>
+
+        <article class="experience">
+          <h3>Teaching and digital skills</h3>
+          <p>
+            I’ve taught mathematics and IT at Delhi College and worked as a
+            Community Digital Champion with GENCAD.
+          </p>
+        </article>
+
+        <article class="experience">
+          <h3>Community and sustainability</h3>
+          <p>
+            I’ve taken part in DigiSkills Africa and SICSS Kenya, and I’ve
+            contributed to community sustainability initiatives as a
+            beVisioneers Fellow.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section speaking" aria-labelledby="speaking-title">
+      <div class="wrap">
+        <h2 id="speaking-title">Speaking</h2>
+        <h3>IndabaX Kenya AI Summit 2026</h3>
+        <p>
+          I gave a plenary talk on forecasting cholera outbreaks in Kenya
+          and what an early-warning system could offer public health teams.
+        </p>
+        <a href="https://www.linkedin.com/posts/grace-kitonyi-88143429b_indabaxkenya2026-aiinhealth-machinelearning-activity-7485355202959765504-wsdu">
+          Read my IndabaX talk recap on LinkedIn
+        </a>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Grace Nzambali Kitonyi</p>
+      <div class="footer-links">
+        <a href="contact.html">Get in touch</a>
+        <a href="https://www.linkedin.com/in/grace-kitonyi-88143429b">LinkedIn</a>
+        <a href="https://github.com/gracekitonyi-bit">GitHub</a>
+        <a href="https://rpubs.com/Grace_k">RPubs</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
