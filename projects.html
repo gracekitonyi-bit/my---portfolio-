@@ -2,320 +2,323 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Grace Kitonyi | Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research, statistical analyses, and interactive tools by Grace Nzambali Kitonyi.">
+  <title>Projects | Grace Nzambali Kitonyi</title>
   <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7f1;
+      --white: #fffdf9;
+      --ink: #272038;
+      --muted: #5b5365;
+      --accent: #653c77;
+      --line: #e2d9e6;
+      --lavender: #eee5f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Segoe UI', sans-serif;
       margin: 0;
-      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
-      color: #333;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 'Segoe UI', system-ui, sans-serif;
     }
 
-    /* NAVIGATION */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      padding: 12px 50px;
-      background: rgba(0,0,0,0.5);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      left: 0;
-      z-index: 1000;
-      border-bottom-left-radius: 15px;
-      border-bottom-right-radius: 15px;
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.22em;
     }
 
-    nav div {
-      display: flex;
-      flex-wrap: wrap;
+    a:focus-visible {
+      outline: 3px solid #936500;
+      outline-offset: 4px;
     }
 
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      margin: 8px 15px;
-      font-weight: bold;
-      transition: color 0.3s;
+    h1, h2, h3, p {
+      margin-top: 0;
     }
 
-    nav a:hover {
-      color: #ffd700;
-    }
-
-    .nav-photo {
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      margin-bottom: 8px;
-    }
-
-    /* MAIN CONTAINER */
-    .container {
-      padding: 140px 50px 60px;
-      max-width: 1200px;
-      margin: auto;
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
     }
 
     h1 {
-      text-align: center;
-      color: #6a0572;
-      font-size: 48px;
-      margin-bottom: 50px;
-      animation: fadeIn 2s ease;
+      margin-bottom: 16px;
+      font-size: clamp(2.7rem, 6vw, 4.75rem);
     }
 
-    /* PROJECTS GRID */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
     }
 
-    .project-card {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 25px;
-      border-radius: 18px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-      transition: transform 0.3s, box-shadow 0.3s;
-      text-align: center;
-      animation: fadeUp 1.5s ease;
+    h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+      line-height: 1.3;
     }
 
-    .project-card:hover {
-      transform: translateY(-12px) scale(1.03);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    p {
+      color: var(--muted);
     }
 
-    .project-card h3 {
-      color: #d7263d;
-      margin-bottom: 12px;
-      font-size: 22px;
+    .wrap {
+      width: min(calc(100% - 40px), 1120px);
+      margin-inline: auto;
     }
 
-    .project-card p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #444;
+    .site-header, footer {
+      background: var(--white);
     }
 
-    .project-card .tag {
-      display: inline-block;
-      background: #f0e6ff;
-      color: #6a0572;
-      border-radius: 6px;
-      font-size: 12px;
-      padding: 3px 8px;
-      margin: 3px 2px;
+    .site-header {
+      border-bottom: 1px solid var(--line);
     }
 
-    .project-card .btn-group {
+    .navigation, .nav-links, .footer-links {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+    }
+
+    .navigation {
+      justify-content: space-between;
+      padding-block: 15px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      margin-top: 15px;
-    }
-
-    .project-card a {
-      display: inline-block;
-      padding: 10px 18px;
+      color: var(--ink);
+      font-weight: 700;
       text-decoration: none;
-      background-color: #6a0572;
-      color: #fff;
-      border-radius: 10px;
-      font-size: 14px;
-      transition: background-color 0.3s, transform 0.2s;
     }
 
-    .project-card a:hover {
-      background-color: #d7263d;
-      transform: scale(1.05);
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 30%;
     }
 
-    .project-card a.secondary {
-      background-color: #1a1a2e;
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      text-decoration: none;
     }
 
-    .project-card a.secondary:hover {
-      background-color: #16213e;
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
-    /* ANIMATIONS */
-    @keyframes fadeIn {
-      from {opacity: 0;}
-      to {opacity: 1;}
+    .intro {
+      padding-block: clamp(38px, 7vw, 74px) 28px;
     }
 
-    @keyframes fadeUp {
-      from {opacity: 0; transform: translateY(30px);}
-      to {opacity: 1; transform: translateY(0);}
+    .intro p {
+      max-width: 62ch;
+      margin-bottom: 0;
+      font-size: 1.08rem;
     }
 
-    /* RESPONSIVE FIX */
-    @media (max-width: 768px) {
-      nav {
-        padding: 10px 20px;
-      }
-      nav div {
-        justify-content: center;
-        margin-top: 8px;
-      }
-      h1 {
-        font-size: 36px;
+    .section {
+      padding-block: 34px 48px;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--line);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(20px, 3vw, 30px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .featured {
+      grid-column: 1 / -1;
+      background: var(--lavender);
+    }
+
+    .featured h3 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .featured p {
+      max-width: 76ch;
+    }
+
+    .category {
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .project a {
+      margin-top: auto;
+      font-weight: 650;
+    }
+
+    footer {
+      padding-block: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer p {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .project-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img src="Grace_passport_photo.png" alt="" width="40" height="40">
+        Grace Kitonyi
+      </a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-  <!-- Navigation -->
-  <nav>
-    <img src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg" alt="Grace Kitonyi" class="nav-photo">
-    <div>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resources.html">Resources</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </nav>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Projects</h1>
+      <p>
+        Explore my work in disease surveillance, statistical modelling,
+        and interactive tools for exploring data and models.
+      </p>
+    </header>
 
-  <!-- Main -->
-  <div class="container">
-    <h1>My Projects</h1>
-
-    <div class="projects-grid">
-
-      <!-- Survival Analysis Project — NEW -->
-      <div class="project-card">
-        <h3>📈 Parametric Survival Analysis — Rats Dataset</h3>
-        <p>
-          Full survival analysis pipeline applied to the <strong>rats dataset</strong> in R,
-          modelling time-to-tumour onset following carcinogenic treatment.
-          Covers Kaplan–Meier estimation, Cox regression, Weibull AFT modelling,
-          parametric model selection across 7 distributions, life function estimation,
-          and a shared gamma frailty model to account for litter clustering.
-        </p>
-        <p style="margin-top: 10px;">
-          <span class="tag">R</span>
-          <span class="tag">Survival Analysis</span>
-          <span class="tag">Weibull</span>
-          <span class="tag">Cox Regression</span>
-          <span class="tag">Frailty Model</span>
-          <span class="tag">flexsurv</span>
-          <span class="tag">survminer</span>
-        </p>
-        <p style="margin-top: 10px; font-size: 14px; color: #6a0572;">
-          <strong>Key result:</strong> Weibull model best fit (AIC = 578.21),
-          treated rats have 2× the tumour hazard of controls (HR = 2.21, p = 0.011)
-        </p>
-        <div class="btn-group">
-          <a href="https://rpubs.com/Grace_k/rats-survival-analysis" target="_blank">
-            📄 View Report on RPubs
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research and analysis</h2>
+      <div class="project-grid">
+        <article class="project featured" id="cholera">
+          <p class="category">MSc research · Forecasting · Explainable machine learning</p>
+          <h3>Cholera early warning in Kenya</h3>
+          <p>
+            Could county surveillance and climate records offer a warning
+            three weeks before a cholera outbreak? I explored that question
+            using data from Kenya’s 47 counties. I compared Random Forest
+            and XGBoost with an ARIMA baseline, then examined which indicators
+            contributed to the model predictions.
+          </p>
+          <p>
+            Incomplete surveillance limited what the models could learn.
+            The analysis also leaves open how to account for connections
+            and movement between counties.
+          </p>
+          <a href="https://github.com/gracekitonyi-bit/cholera-early-warning-kenya">
+            Explore the cholera project on GitHub
           </a>
-          <a href="https://github.com/walternyamutamba-svg/rats-survival-analysis"
-             target="_blank" class="secondary">
-            💻 View Code on GitHub
+        </article>
+
+        <article class="project" id="measles">
+          <p class="category">Disease surveillance · R</p>
+          <h3>Measles surveillance in Africa</h3>
+          <p>
+            I explored monthly measles records from 46 African countries
+            between 2012 and September 2025. The analysis looks at reporting
+            gaps, how case counts changed over time, and how Madagascar
+            contributed to the 2019 peak.
+          </p>
+          <a href="https://rpubs.com/Grace_k">Find the measles report on RPubs</a>
+        </article>
+
+        <article class="project" id="survival">
+          <p class="category">Statistical modelling · R</p>
+          <h3>Survival analysis of time to tumour onset</h3>
+          <p>
+            This analysis uses the rats dataset to compare time to tumour
+            onset across treatment groups. It covers Kaplan–Meier estimates,
+            Cox regression, parametric survival models, and a frailty model
+            that accounts for clustering by litter.
+          </p>
+          <a href="https://rpubs.com/Grace_k/rats-survival-analysis">
+            Read the parametric survival analysis on RPubs
           </a>
-        </div>
+        </article>
       </div>
+    </section>
 
-      <!-- Diabetes Project -->
-      <div class="project-card">
-        <h3>Mathematical Modeling of Diabetes</h3>
-        <p>Simulation and evaluation of diabetes progression using applied mathematics and computational techniques. This tool allows you to explore how various factors affect diabetes progression.</p>
-        <div class="btn-group">
-          <a href="https://interactive-diabetes-simulator-enhzsjwfdgkzknx8cj8bml.streamlit.app/" target="_blank">View Project</a>
-        </div>
+    <section class="section" id="interactive-tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Interactive tools</h2>
+      <div class="project-grid">
+        <article class="project" id="diabetes">
+          <p class="category">Applied mathematics · Python · Streamlit</p>
+          <h3>Diabetes progression simulator</h3>
+          <p>
+            I turned my undergraduate mathematical modelling work into an
+            interactive app. Visitors can change model inputs and see how
+            they affect the simulated progression of diabetes over time.
+          </p>
+          <a href="https://interactive-diabetes-simulator-enhzsjwfdgkzknx8cj8bml.streamlit.app/">
+            Open the diabetes simulator
+          </a>
+        </article>
+
+        <article class="project" id="cyber-risk">
+          <p class="category">Risk analysis · Monte Carlo simulation</p>
+          <h3>Cyber risk quantification dashboard</h3>
+          <p>
+            The dashboard simulates possible annual losses under different
+            assumptions. It lets users explore how those losses might change
+            and compare the costs and benefits of security controls.
+          </p>
+          <a href="https://cyber-risk-quant-dashboard-inkqfw8fenncu5cfz75xup.streamlit.app/">
+            Open the cyber risk dashboard
+          </a>
+        </article>
       </div>
+    </section>
+  </main>
 
-      <!-- Cyber Risk Quant Dashboard Project -->
-      <div class="project-card">
-        <h3>Cyber Risk Quant Dashboard</h3>
-        <p>An interactive dashboard for cyber risk quantification. It uses Monte Carlo simulations to estimate risks and provides a cost-effectiveness analysis with ROI/ROSI metrics. The app can be used to visualize annual loss distributions and evaluate security controls.</p>
-        <div class="btn-group">
-          <a href="https://cyber-risk-quant-dashboard-inkqfw8fenncu5cfz75xup.streamlit.app/" target="_blank">View Project</a>
-        </div>
+  <footer>
+    <div class="wrap">
+      <p>Grace Nzambali Kitonyi</p>
+      <div class="footer-links">
+        <a href="contact.html">Get in touch</a>
+        <a href="https://www.linkedin.com/in/grace-kitonyi-88143429b">LinkedIn</a>
+        <a href="https://github.com/gracekitonyi-bit">More work on GitHub</a>
+        <a href="https://rpubs.com/Grace_k">More analyses on RPubs</a>
       </div>
-
-      <!-- Cyber Security Internship -->
-      <div class="project-card">
-        <h3>Cyber Security Internship – Future Interns</h3>
-        <p>Hands-on security projects performed as part of the Future Interns program, covering tasks like vulnerability assessment, phishing detection, and API security evaluation.</p>
-        <div class="btn-group">
-          <a href="https://github.com/gracekitonyi-bit/FUTURE_CS_01" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- Automated Web Vulnerability Scanner -->
-      <div class="project-card">
-        <h3>Automated Web Vulnerability Scanner</h3>
-        <p>Cybersecurity tool scanning websites for vulnerabilities based on OWASP Top 10 standards.</p>
-        <div class="btn-group">
-          <a href="https://github.com/gracekitonyi-bit/vulnerability-Scanner-and-Pentester" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- Python Data Science Notebooks -->
-      <div class="project-card">
-        <h3>Python Data Science Notebooks</h3>
-        <p>Projects in Python for data analysis, visualization, and machine learning applications.</p>
-        <div class="btn-group">
-          <a href="https://github.com/gracekitonyi-bit/Digital-Shelf" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- R Programming Projects -->
-      <div class="project-card">
-        <h3>R Programming Projects</h3>
-        <p>Statistical modeling and analysis using R, including applied research projects.</p>
-        <div class="btn-group">
-          <a href="https://github.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- LaTeX & Scientific Writing -->
-      <div class="project-card">
-        <h3>LaTeX & Scientific Writing</h3>
-        <p>Documentation, reports, and professional formatting for scientific projects using LaTeX.</p>
-        <div class="btn-group">
-          <a href="https://github.com/gracekitonyi-bit/pentest-lab-backend" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- Linux & System Programming -->
-      <div class="project-card">
-        <h3>Linux & System Programming</h3>
-        <p>Command-line tools, shell scripting, and system-level programming projects in Linux.</p>
-        <div class="btn-group">
-          <a href="https://github.com/gracekitonyi-bit/vulnerability-Scanner-and-Pentester" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- Cipher Game -->
-      <div class="project-card">
-        <h3>Cipher Game</h3>
-        <p>Interactive cipher-based game for learning cryptography and encryption techniques.</p>
-        <div class="btn-group">
-          <a href="https://gracekitonyi-bit.github.io/cipher-game/" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <!-- Password Strength Checker -->
-      <div class="project-card">
-        <h3>Password Strength Checker</h3>
-        <p>Tool to evaluate the strength of passwords using different criteria and security rules.</p>
-        <div class="btn-group">
-          <a href="https://gracekitonyi-bit.github.io/password-strength-checker/" target="_blank">View Project</a>
-        </div>
-      </div>
-
     </div>
-  </div>
-
+  </footer>
 </body>
 </html>
