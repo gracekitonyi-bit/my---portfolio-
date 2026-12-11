@@ -48,13 +48,18 @@
       color: #ffdd59;
     }
 
+    .nav-photo,
+    .hero-photo {
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
     .nav-photo {
       width: 50px;
       height: 50px;
-      flex-shrink: 0;
       border: 2px solid #fff;
-      border-radius: 50%;
-      object-fit: cover;
     }
 
     .hero {
@@ -97,10 +102,7 @@
       display: block;
       width: clamp(180px, 28vw, 280px);
       aspect-ratio: 1;
-      flex-shrink: 0;
       border: 5px solid #fff;
-      border-radius: 50%;
-      object-fit: cover;
     }
 
     .btn {
@@ -149,11 +151,7 @@
 </head>
 <body>
   <nav aria-label="Main navigation">
-    <img
-      class="nav-photo"
-      src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg"
-      alt=""
-    >
+    <img class="nav-photo" src="Grace_passport_photo.png" alt="">
     <div class="nav-links">
       <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
@@ -177,7 +175,7 @@
 
     <img
       class="hero-photo"
-      src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg"
+      src="Grace_passport_photo.png"
       alt="Portrait of Grace Nzambali Kitonyi"
     >
   </main>
