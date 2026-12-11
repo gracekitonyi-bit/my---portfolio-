@@ -2,140 +2,160 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Grace Kitonyi Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grace Nzambali Kitonyi | Portfolio</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
+      margin: 0;
+      min-height: 100vh;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: linear-gradient(135deg, #6a11cb, #2575fc);
       background-size: 400% 400%;
-      animation: gradientBG 12s ease infinite;
+      animation: gradient-background 12s ease infinite;
       color: #fff;
-      min-height: 100vh;
-      overflow-x: hidden;
-      margin: 0;
-      scroll-behavior: smooth;
     }
 
-    /* Nav bar */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 50px;
-      background: rgba(0,0,0,0.5);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-      border-bottom-left-radius: 15px;
-      border-bottom-right-radius: 15px;
-      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+      gap: 16px;
+      padding: 12px clamp(20px, 5vw, 50px);
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px 24px;
+    }
+
     nav a {
       color: #fff;
       text-decoration: none;
-      margin-left: 25px;
       font-weight: bold;
-      font-size: 16px;
-      transition: color 0.3s, transform 0.3s;
     }
-    nav a:hover {
+
+    nav a:hover,
+    nav a[aria-current="page"] {
       color: #ffdd59;
-      transform: translateY(-3px);
     }
+
     .nav-photo {
       width: 50px;
       height: 50px;
-      border-radius: 50%;
+      flex-shrink: 0;
       border: 2px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
-    /* Hero section */
     .hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 150px 50px 50px 50px; /* already pushes content below nav */
-  min-height: 100vh;  /* instead of fixed height */
-}
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      width: min(100%, 1200px);
+      min-height: calc(100vh - 74px);
+      margin: 0 auto;
+      padding: 60px clamp(20px, 5vw, 50px);
+    }
 
     .hero-text {
-      max-width: 60%;
-      animation: fadeInLeft 1.5s ease;
+      max-width: 620px;
     }
+
     h1 {
-      font-size: 48px;
-      color: #ffd700;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
       margin: 0;
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.1;
+      color: #ffd700;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
     }
+
     h2 {
-      font-size: 24px;
-      margin-top: 15px;
+      margin: 16px 0 0;
+      font-size: clamp(20px, 3vw, 26px);
       color: #ffdd59;
-      min-height: 30px;
     }
 
-    /* Hero image */
+    .hero-text p {
+      max-width: 55ch;
+      margin: 18px 0 0;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
     .hero-photo {
-      max-width: 280px;
-      border-radius: 50%;
+      display: block;
+      width: clamp(180px, 28vw, 280px);
+      aspect-ratio: 1;
+      flex-shrink: 0;
       border: 5px solid #fff;
-      animation: fadeInRight 1.5s ease;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
-    /* Animations */
-    @keyframes fadeInLeft {
-      from {opacity: 0; transform: translateX(-50px);}
-      to {opacity: 1; transform: translateX(0);}
-    }
-    @keyframes fadeInRight {
-      from {opacity: 0; transform: translateX(50px);}
-      to {opacity: 1; transform: translateX(0);}
-    }
-    @keyframes gradientBG {
-      0% {background-position: 0% 50%;}
-      50% {background-position: 100% 50%;}
-      100% {background-position: 0% 50%;}
-    }
-
-    /* Button */
     .btn {
       display: inline-block;
+      margin-top: 24px;
       padding: 12px 25px;
-      margin-top: 20px;
       border-radius: 8px;
       background: #ffdd59;
       color: #2c3e50;
       font-weight: bold;
       text-decoration: none;
-      transition: background 0.3s, transform 0.3s;
-    }
-    .btn:hover {
-      background: #ffd700;
-      transform: scale(1.05);
     }
 
-    /* Mobile */
-    @media screen and (max-width: 900px) {
+    .btn:hover {
+      background: #ffd700;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 5px;
+    }
+
+    @keyframes gradient-background {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @media (max-width: 700px) {
       .hero {
         flex-direction: column;
+        justify-content: center;
         text-align: center;
       }
-      .hero-text {
-        max-width: 100%;
-        margin-bottom: 30px;
+
+      .hero-text p {
+        margin-inline: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        animation: none;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation with Photo -->
-  <nav>
-    <img src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg" alt="Grace Kitonyi" class="nav-photo">
-    <div>
-      <a href="index.html">Home</a>
+  <nav aria-label="Main navigation">
+    <img
+      class="nav-photo"
+      src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg"
+      alt=""
+    >
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
       <a href="resources.html">Resources</a>
@@ -143,66 +163,23 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
+  <main class="hero">
     <div class="hero-text">
-      <h1 id="name"></h1>
-      <h2 id="specialization"></h2>
+      <h1>Grace Nzambali Kitonyi</h1>
+      <h2>Mathematical Epidemiology &amp; Health Data Science</h2>
+      <p>
+        I use mathematics and data science to study how diseases spread.
+        My MSc research at AIMS Rwanda explored how explainable machine
+        learning could give Kenyan counties earlier warning of cholera outbreaks.
+      </p>
       <a class="btn" href="projects.html">See My Work</a>
     </div>
-    <div>
-      <img src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg" alt="Grace Kitonyi" class="hero-photo">
-    </div>
-  </section>
 
-  <!-- Typing Animation -->
-  <script>
-    const nameText = "Grace Kitonyi";
-    const specializations = [
-      "Applied Mathematics ⚡",
-      "Data Science 📊",
-      "Cybersecurity 🔐",
-      "Mathematical Modeling 🧮",
-      "AI-driven solutions for health & security"
-    ];
-
-    const nameElement = document.getElementById('name');
-    const specElement = document.getElementById('specialization');
-
-    let nameIndex = 0;
-    let specIndex = 0;
-
-    function typeName() {
-      if (nameIndex < nameText.length) {
-        nameElement.innerHTML += nameText.charAt(nameIndex);
-        nameIndex++;
-        setTimeout(typeName, 150);
-      } else {
-        setTimeout(typeSpecialization, 500);
-      }
-    }
-
-    function typeSpecialization() {
-      let currentSpec = specializations[specIndex];
-      let charIndex = 0;
-
-      function typeChar() {
-        if (charIndex < currentSpec.length) {
-          specElement.innerHTML += currentSpec.charAt(charIndex);
-          charIndex++;
-          setTimeout(typeChar, 100);
-        } else {
-          setTimeout(() => {
-            specElement.innerHTML = "";
-            specIndex = (specIndex + 1) % specializations.length;
-            typeSpecialization();
-          }, 1500);
-        }
-      }
-      typeChar();
-    }
-
-    typeName();
-  </script>
+    <img
+      class="hero-photo"
+      src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg"
+      alt="Portrait of Grace Nzambali Kitonyi"
+    >
+  </main>
 </body>
 </html>
