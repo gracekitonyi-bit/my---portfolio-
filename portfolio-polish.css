@@ -1,0 +1,196 @@
+:root {
+  --paper: #faf7f2;
+  --white: #fffdfa;
+  --ink: #261b32;
+  --muted: #584e60;
+  --plum: #2f1d42;
+  --accent: #663c79;
+  --line: #e5dbe8;
+  --lavender: #f0e6f4;
+  --teal: #276b68;
+  --gold: #e6bd78;
+  --card-shadow: 0 12px 35px -25px #33204073;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 90% 2%, #eaddf0 0%, transparent 32rem),
+    radial-gradient(ellipse at 8% 34%, #e2eeea 0%, transparent 30rem),
+    var(--paper);
+}
+
+.site-header {
+  position: relative;
+  background: #fffdfa;
+}
+
+.site-header::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(100deg, var(--teal), var(--accent), var(--gold), var(--teal));
+  background-size: 220% 100%;
+}
+
+.navigation {
+  min-height: 68px;
+}
+
+.brand img {
+  box-shadow: 0 0 0 3px var(--lavender);
+}
+
+.nav-links a {
+  position: relative;
+  padding: 5px 7px;
+  border-radius: 6px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: var(--lavender);
+  text-decoration: none;
+}
+
+h1, h2 {
+  color: var(--plum);
+  text-wrap: balance;
+}
+
+main > .intro h1::after,
+.hero h1::after {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--accent));
+  content: "";
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8% 0;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 80% 46%, #dfcbe999, transparent 55%);
+  pointer-events: none;
+  content: "";
+}
+
+.location, .category {
+  color: var(--teal);
+}
+
+.role {
+  color: var(--accent);
+}
+
+.portrait {
+  border: 1px solid #ded1e5;
+  box-shadow: 0 16px 40px -22px #492658a6, 8px 8px 0 #e5d6ed;
+}
+
+.project, .resource, .experience-grid article, .panel, .tools {
+  box-shadow: var(--card-shadow);
+}
+
+.project.featured, .resource.featured, .panel.direct, .tools {
+  background: linear-gradient(145deg, #f4ebf7, #fffdfa);
+  border-color: #daccdf;
+}
+
+.project-visual a {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-visual a:focus-visible,
+.project-visual a:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--lavender);
+}
+
+.button,
+.contact-grid button {
+  border-radius: 10px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.button-primary,
+.contact-grid button {
+  background: linear-gradient(130deg, #593267, #402950);
+  color: #fff;
+  box-shadow: 0 8px 20px -13px #3f2358;
+}
+
+.section.speaking {
+  background: linear-gradient(125deg, #262040, #402751 62%, #254c4b);
+}
+
+.speaking h2 {
+  color: #fff;
+}
+
+.speaking a {
+  color: #f8deb0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  background: #f2e9f3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::before {
+    animation: accent-sweep 2.4s ease-out both;
+  }
+
+  .hero h1,
+  main > .intro h1,
+  .contact-grid .panel {
+    animation: settle-in 420ms ease-out both;
+  }
+
+  @keyframes accent-sweep {
+    from { background-position: 100% 50%; }
+    to { background-position: 0% 50%; }
+  }
+
+  @keyframes settle-in {
+    from { transform: translateY(6px); }
+    to { transform: translateY(0); }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project, .resource, .experience-grid article {
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .project:hover, .resource:hover, .experience-grid article:hover {
+    transform: translateY(-3px);
+    border-color: #cdb6d5;
+    box-shadow: 0 17px 35px -24px #43264a85;
+  }
+
+  .button:hover,
+  .contact-grid button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -12px #3f2358;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
