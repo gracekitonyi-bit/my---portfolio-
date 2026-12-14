@@ -2,191 +2,317 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Grace Kitonyi | Resources</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public reports, Python notebooks, mathematics study materials, and talks by Grace Nzambali Kitonyi.">
+  <title>Resources | Grace Nzambali Kitonyi</title>
+
   <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7f1;
+      --white: #fffdf9;
+      --ink: #272038;
+      --muted: #5b5365;
+      --accent: #653c77;
+      --line: #e2d9e6;
+      --lavender: #eee5f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Segoe UI', sans-serif;
       margin: 0;
-      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
-      color: #333;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 'Segoe UI', system-ui, sans-serif;
     }
 
-    /* NAVIGATION */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      padding: 12px 50px;
-      background: rgba(0,0,0,0.5);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      left: 0;
-      z-index: 1000;
-      border-bottom-left-radius: 15px;
-      border-bottom-right-radius: 15px;
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.22em;
     }
 
-    nav div {
-      display: flex;
-      flex-wrap: wrap;
+    a:focus-visible {
+      outline: 3px solid #936500;
+      outline-offset: 4px;
     }
 
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      margin: 8px 15px;
-      font-weight: bold;
-      transition: color 0.3s;
+    h1, h2, h3, p {
+      margin-top: 0;
     }
 
-    nav a:hover { color: #ffd700; }
-
-    .nav-photo {
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      margin-bottom: 8px;
-    }
-
-    /* MAIN CONTAINER */
-    .container {
-      padding: 140px 50px 60px;
-      max-width: 1200px;
-      margin: auto;
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
     }
 
     h1 {
-      text-align: center;
-      color: #6a0572;
-      font-size: 42px;
-      margin-bottom: 50px;
-      animation: fadeIn 2s ease;
+      margin-bottom: 16px;
+      font-size: clamp(2.7rem, 6vw, 4.75rem);
     }
 
-    /* GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 25px;
-      border-radius: 18px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-      transition: transform 0.3s, box-shadow 0.3s;
-      text-align: center;
-      animation: fadeUp 1.5s ease;
+    h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      line-height: 1.3;
     }
 
-    .card:hover {
-      transform: translateY(-12px) scale(1.03);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    p {
+      color: var(--muted);
     }
 
-    .card h3 {
-      color: #d7263d;
-      margin-bottom: 12px;
-      font-size: 22px;
+    .wrap {
+      width: min(calc(100% - 40px), 1120px);
+      margin-inline: auto;
     }
 
-    .card p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #444;
+    .site-header, footer {
+      background: var(--white);
     }
 
-    .card a {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 10px 18px;
+    .site-header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navigation, .nav-links, .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+    }
+
+    .navigation {
+      justify-content: space-between;
+      padding-block: 15px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
       text-decoration: none;
-      background-color: #6a0572;
-      color: #fff;
-      border-radius: 10px;
-      font-size: 14px;
-      transition: background-color 0.3s, transform 0.2s;
     }
 
-    .card a:hover {
-      background-color: #d7263d;
-      transform: scale(1.05);
+    .brand img {
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 30%;
     }
 
-    /* ANIMATIONS */
-    @keyframes fadeIn {
-      from {opacity: 0;}
-      to {opacity: 1;}
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      text-decoration: none;
     }
 
-    @keyframes fadeUp {
-      from {opacity: 0; transform: translateY(30px);}
-      to {opacity: 1; transform: translateY(0);}
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav {
-        padding: 10px 20px;
-      }
-      nav div {
-        justify-content: center;
-        margin-top: 8px;
-      }
-      h1 {
-        font-size: 32px;
+    .intro {
+      padding-block: clamp(38px, 7vw, 74px) 28px;
+    }
+
+    .intro p {
+      max-width: 62ch;
+      margin-bottom: 0;
+      font-size: 1.08rem;
+    }
+
+    .section {
+      padding-block: 30px 42px;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--line);
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .resource {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(18px, 3vw, 28px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .resource.featured {
+      background: var(--lavender);
+    }
+
+    .resource-links {
+      display: grid;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .resource-links a {
+      font-weight: 650;
+    }
+
+    footer {
+      padding-block: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer p {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .resource-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img src="Grace_passport_photo.png" alt="" width="40" height="40">
+        Grace Kitonyi
+      </a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-  <!-- Navigation -->
-  <nav>
-    <img src="https://raw.githubusercontent.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports/main/passport%20photo.jpg" class="nav-photo" alt="Grace Kitonyi">
-    <div>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resources.html">Resources</a>
-      <a href="contact.html">Contact</a>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Resources</h1>
+      <p>
+        Read my public reports, follow worked examples in R and Python,
+        and find study materials in mathematics and statistics.
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="analysis-title">
+      <h2 id="analysis-title">Worked analyses in R</h2>
+      <div class="resource-grid">
+        <article class="resource featured">
+          <h3>Measles surveillance in Africa</h3>
+          <p>
+            Follow the analysis from data checks to charts. The report examines
+            gaps in monthly reporting and investigates Madagascar’s contribution
+            to the 2019 peak in recorded cases.
+          </p>
+          <div class="resource-links">
+            <a href="https://rpubs.com/Grace_k/measles-surveillance-africa-2012-2025">
+              Read the measles surveillance report
+            </a>
+          </div>
+        </article>
+
+        <article class="resource">
+          <h3>Survival analysis examples</h3>
+          <p>
+            See how Kaplan–Meier curves, Cox regression, and parametric models
+            answer different questions about time-to-event data.
+          </p>
+          <div class="resource-links">
+            <a href="https://rpubs.com/Grace_k/rats-survival-analysis">
+              Parametric survival analysis of the rats dataset
+            </a>
+            <a href="https://rpubs.com/Grace_k/1414829">
+              Nonparametric and semiparametric survival analysis
+            </a>
+            <a href="https://rpubs.com/Grace_k/1416838">
+              Cox and Royston–Parmar model comparison
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learning-title">
+      <h2 id="learning-title">Notebooks and study materials</h2>
+      <div class="resource-grid">
+        <article class="resource">
+          <h3>Python practice notebooks</h3>
+          <p>
+            Browse worked exercises on functions, loops, NumPy, and plotting
+            with Matplotlib in my daily reports repository.
+          </p>
+          <div class="resource-links">
+            <a href="https://github.com/gracekitonyi-bit/gracekitonyi-bit-daily-reports">
+              Browse the Python notebooks on GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="resource">
+          <h3>Mathematics and statistics study materials</h3>
+          <p>
+            A collection of study materials for probability, statistics, and
+            numerical linear algebra from my time at AIMS Rwanda.
+          </p>
+          <div class="resource-links">
+            <a href="https://github.com/gracekitonyi-bit/AIMS-Rwanda-Study-Resources">
+              Browse the study materials on GitHub
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="talks-title">
+      <h2 id="talks-title">Talks</h2>
+      <div class="resource-grid">
+        <article class="resource">
+          <h3>Cholera early warning at IndabaX Kenya</h3>
+          <p>
+            A recap of my 2026 plenary talk on using machine learning to
+            explore earlier warnings for cholera outbreaks in Kenya.
+          </p>
+          <div class="resource-links">
+            <a href="https://www.linkedin.com/posts/grace-kitonyi-88143429b_indabaxkenya2026-aiinhealth-machinelearning-activity-7485355202959765504-wsdu">
+              Read my IndabaX recap on LinkedIn
+            </a>
+            <a href="projects.html#cholera">Explore the cholera research project</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Grace Nzambali Kitonyi</p>
+      <div class="footer-links">
+        <a href="contact.html">Get in touch</a>
+        <a href="https://github.com/gracekitonyi-bit">GitHub</a>
+        <a href="https://rpubs.com/Grace_k">RPubs</a>
+        <a href="https://www.linkedin.com/in/grace-kitonyi-88143429b">LinkedIn</a>
+      </div>
     </div>
-  </nav>
-
-  <!-- Main Content -->
-  <div class="container">
-    <h1>Learning Resources & Books</h1>
-
-    <div class="grid">
-      <div class="card">
-        <h3>Linux</h3>
-        <p>Books, tutorials, and guides for Linux systems and shell scripting.</p>
-        <a href="#" target="_blank" rel="noopener noreferrer">View Linux Resources</a>
-      </div>
-
-      <div class="card">
-        <h3>Python</h3>
-        <p>Python books and notebooks for data science, AI, and applied mathematics.</p>
-        <a href="#" target="_blank" rel="noopener noreferrer">View Python Resources</a>
-      </div>
-
-      <div class="card">
-        <h3>R Programming</h3>
-        <p>Statistical analysis, data visualization, and applied research in R.</p>
-        <a href="#" target="_blank" rel="noopener noreferrer">View R Resources</a>
-      </div>
-
-      <div class="card">
-        <h3>LaTeX</h3>
-        <p>Templates, documentation, and scientific writing resources using LaTeX.</p>
-        <a href="#" target="_blank" rel="noopener noreferrer">View LaTeX Resources</a>
-      </div>
-    </div>
-  </div>
-
+  </footer>
 </body>
 </html>
